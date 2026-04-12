@@ -15,12 +15,16 @@ from fastapi import FastAPI, HTTPException, BackgroundTasks
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 
-from .models import (
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from server.models import (
     Agent, AgentCreate, AgentUpdate, AgentStatus,
     HealthStatus, CommandRequest, CommandResponse, SystemStats
 )
-from .registry import AgentRegistry
-from .monitor import HealthMonitor
+from server.registry import AgentRegistry
+from server.monitor import HealthMonitor
 
 
 # 全局变量

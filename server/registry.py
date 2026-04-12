@@ -8,7 +8,7 @@ import uuid
 from pathlib import Path
 from typing import Dict, Optional, List
 from datetime import datetime
-from .models import Agent, AgentCreate, AgentUpdate, AgentStatus
+from server.models import Agent, AgentCreate, AgentUpdate, AgentStatus
 
 
 class AgentRegistry:

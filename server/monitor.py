@@ -6,7 +6,7 @@ import asyncio
 import httpx
 from typing import Optional
 from datetime import datetime
-from .models import Agent, AgentStatus, HealthStatus
+from server.models import Agent, AgentStatus, HealthStatus
 
 
 class HealthMonitor:
