@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claw Manager - Agent 管理平台</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🦞 Claw Manager</h1>
+            <p class="subtitle">OpenClaw Agent 统一管理平台</p>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat-card">
+                <span class="stat-number" id="totalAgents">0</span>
+                <span class="stat-label">总 Agent</span>
+            </div>
+            <div class="stat-card online">
+                <span class="stat-number" id="onlineAgents">0</span>
+                <span class="stat-label">在线</span>
+            </div>
+            <div class="stat-card offline">
+                <span class="stat-number" id="offlineAgents">0</span>
+                <span class="stat-label">离线</span>
+            </div>
+            <div class="stat-card error">
+                <span class="stat-number" id="errorAgents">0</span>
+                <span class="stat-label">错误</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="uptime">0s</span>
+                <span class="stat-label">运行时间</span>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn primary" onclick="showAddModal()">+ 添加 Agent</button>
+            <button class="btn" onclick="refreshAll()">🔄 刷新全部</button>
+        </div>
+
+        <div class="agents-grid" id="agentsGrid">
+            <!-- Agent 卡片将在这里动态生成 -->
+        </div>
+
+        <div class="empty-state" id="emptyState">
+            <p>暂无 Agent</p>
+            <p>点击上方 "添加 Agent" 开始管理你的 Agent</p>
+        </div>
+    </div>
+
+    <!-- 添加/编辑 Agent 模态框 -->
+    <div class="modal" id="agentModal">
+        <div class="modal-content">
+            <h2 id="modalTitle">添加 Agent</h2>
+            <form id="agentForm">
+                <input type="hidden" id="agentId">
+                <div class="form-group">
+                    <label>名称</label>
+                    <input type="text" id="agentName" required placeholder="例如: my-openclaw">
+                </div>
+                <div class="form-group">
+                    <label>类型</label>
+                    <select id="agentType">
+                        <option value="openclaw">OpenClaw</option>
+                        <option value="claude_code">Claude Code</option>
+                        <option value="claw_code">Claw Code</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>URL</label>
+                    <input type="text" id="agentUrl" required placeholder="http://localhost:3000">
+                </div>
+                <div class="form-group">
+                    <label>API Key</label>
+                    <input type="password" id="agentApiKey" placeholder="可选">
+                </div>
+                <div class="form-group">
+                    <label>描述</label>
+                    <input type="text" id="agentDescription" placeholder="可选描述">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn" onclick="closeModal()">取消</button>
+                    <button type="submit" class="btn primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 命令发送模态框 -->
+    <div class="modal" id="commandModal">
+        <div class="modal-content">
+            <h2>发送命令</h2>
+            <form id="commandForm">
+                <input type="hidden" id="commandAgentId">
+                <div class="form-group">
+                    <label>命令</label>
+                    <textarea id="commandText" required rows="4" placeholder="输入要执行的命令..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>超时时间 (秒)</label>
+                    <input type="number" id="commandTimeout" value="60" min="1" max="300">
+                </div>
+                <div class="command-result" id="commandResult" style="display:none;">
+                    <h3>执行结果</h3>
+                    <pre id="commandOutput"></pre>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn" onclick="closeCommandModal()">取消</button>
+                    <button type="submit" class="btn primary">发送</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
